@@ -1,0 +1,320 @@
+/* ==========================================================================
+   أكلي — app.css — نفس هوية تطبيق الميزانية: كروت بحواف وظل ثابت،
+   خط Cairo 800 للعناوين و Tajawal للنص، وضع نهار ووضع ليل.
+   كل الألوان في مكان واحد تحت، فأي تغيير في الهوية بيبقى هنا بس.
+   ========================================================================== */
+
+@font-face{font-family:'Cairo';src:url('Cairo-800.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('Tajawal-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('Tajawal-700.woff2') format('woff2');font-weight:700;font-display:swap}
+
+:root {
+  --page: #f6efdd;
+  --surface: #fffdf8;
+  --surface-2: #f3ebd9;
+  --ink: #141a22;
+  --ink-2: rgba(20, 26, 34, 0.66);
+  --ink-3: rgba(20, 26, 34, 0.46);
+  --line: rgba(20, 26, 34, 0.16);
+  --accent: #2447d6;
+  --accent-soft: #e2e8fc;
+  --green: #128a45;
+  --green-soft: #ddf4e6;
+  --amber: #a86b00;
+  --amber-soft: #fbeecd;
+  --red: #cf3320;
+  --red-soft: #fbe0da;
+  --shadow: 3px 3px 0 #141a22;
+  --shadow-sm: 2px 2px 0 #141a22;
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0f1113;
+    --surface: #12171b;
+    --surface-2: #0f1113;
+    --ink: #e9edf1;
+    --ink-2: rgba(233, 237, 241, 0.68);
+    --ink-3: rgba(233, 237, 241, 0.48);
+    --line: rgba(233, 237, 241, 0.11);
+    --accent: #4fd39a;
+    --accent-soft: #12352a;
+    --green: #52d68e;
+    --green-soft: #12291b;
+    --amber: #e6b352;
+    --amber-soft: #2a2114;
+    --red: #ff8f79;
+    --red-soft: #2b1512;
+    --shadow: none;
+    --shadow-sm: none;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'Tajawal', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+/* ---------- الهيدر ---------- */
+.top { padding: 18px 18px 6px; }
+.top-in { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.brand {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.brand-sub { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+/* ---------- الحاوية ---------- */
+.view { padding: 8px 18px 24px; max-width: 720px; margin: 0 auto; }
+.screen { display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- الكروت ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.card-press { box-shadow: var(--shadow); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.card-title { margin: 0; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 17px; line-height: 1.4; }
+.card-note { margin: 0; font-size: 14px; color: var(--ink-2); }
+.kicker {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--page);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 10px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+}
+.hint { margin: 6px 0 0; font-size: 12.5px; color: var(--ink-3); }
+
+/* ---------- يوم النهاردة ---------- */
+.day-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.day-name { margin: 0; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 24px; }
+.day-date { margin: 0; font-size: 13px; color: var(--ink-2); }
+.progress { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.bar { height: 6px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; margin-top: 10px; }
+.bar i { display: block; height: 100%; background: var(--green); width: 0; transition: width 0.2s; }
+
+.meal {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.meal:last-child { border-bottom: 0; padding-bottom: 2px; }
+.meal-time {
+  flex: 0 0 auto;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  min-width: 52px;
+  padding-top: 2px;
+}
+.meal-body { flex: 1 1 auto; }
+.meal-what { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.meal-label { margin: 0; font-size: 12px; color: var(--ink-3); }
+.tick {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: transparent;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.tick[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+@media (prefers-color-scheme: dark) { .tick[aria-pressed="true"] { color: #08120c; } }
+.meal[data-done="1"] .meal-what { color: var(--ink-3); text-decoration: line-through; }
+
+/* ---------- الفطار في الكانتين ---------- */
+.rank { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+.rank li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank li:last-child { border-bottom: 0; }
+.rank-n {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+.rank li[data-top="1"] .rank-n { background: var(--green); border-color: var(--green); color: #fff; }
+@media (prefers-color-scheme: dark) { .rank li[data-top="1"] .rank-n { color: #08120c; } }
+.rank-b { flex: 1 1 auto; }
+.rank-t { margin: 0; font-weight: 700; font-size: 15px; }
+.rank-d { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+.rank li[data-off="1"] .rank-t { color: var(--red); }
+
+/* ---------- الأسبوع ---------- */
+.days { display: flex; flex-direction: column; gap: 10px; }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.day > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: 'Cairo', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+}
+.day > summary::-webkit-details-marker { display: none; }
+.day[open] > summary { border-bottom: 1px solid var(--line); }
+.day-tag { font-family: 'Tajawal', sans-serif; font-weight: 700; font-size: 12px; color: var(--accent); }
+.day-body { padding: 8px 14px 14px; }
+.day-meal { display: flex; gap: 10px; padding: 6px 0; font-size: 14.5px; }
+.day-time { flex: 0 0 auto; min-width: 48px; color: var(--ink-3); font-size: 12.5px; padding-top: 2px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  margin-top: 10px;
+}
+.btn:active { transform: translate(1px, 1px); box-shadow: none; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn-primary { color: #08120c; } }
+
+/* ---------- قوائم وخطوات ---------- */
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; gap: 10px; padding: 6px 0; font-size: 14.5px; line-height: 1.6; }
+.list li::before { content: "•"; color: var(--accent); font-weight: 700; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 10px; padding: 5px 0; font-size: 14.5px; line-height: 1.6; }
+.steps li::before {
+  content: counter(s);
+  flex: 0 0 auto;
+  width: 22px; height: 22px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 12px; font-weight: 700;
+  display: grid; place-items: center;
+  margin-top: 2px;
+}
+.recipe { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 10px; }
+.recipe:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.recipe-t { margin: 0; font-weight: 700; font-size: 15.5px; }
+.recipe-s { margin: 2px 0 6px; font-size: 12.5px; color: var(--ink-3); }
+
+/* ---------- جدول الأجزاء ---------- */
+.rows { display: flex; flex-direction: column; }
+.row { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row-b { flex: 1 1 auto; }
+.row-t { margin: 0; font-size: 14.5px; font-weight: 700; }
+.row-d { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+.row-v { flex: 0 0 auto; font-size: 13.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* ---------- قايمة السوق ---------- */
+.shop { margin: 0; padding: 0; list-style: none; }
+.shop li { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.shop li:last-child { border-bottom: 0; }
+.shop input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--green); flex: 0 0 auto; }
+.shop label { flex: 1 1 auto; cursor: pointer; }
+.shop input:checked + label { color: var(--ink-3); text-decoration: line-through; }
+
+/* ---------- الميزان ---------- */
+.weigh-form { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.field { flex: 1 1 120px; }
+.field label { display: block; font-size: 12.5px; color: var(--ink-2); margin-bottom: 4px; }
+.field input {
+  width: 100%;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.readings { margin: 12px 0 0; padding: 0; list-style: none; }
+.readings li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.readings li:last-child { border-bottom: 0; }
+.readings b { font-variant-numeric: tabular-nums; }
+.spark { width: 100%; height: 74px; margin-top: 10px; }
+
+/* ---------- تنبيه ---------- */
+.callout {
+  border: 1px solid var(--line);
+  border-right: 4px solid var(--amber);
+  background: var(--amber-soft);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.callout-red { border-right-color: var(--red); background: var(--red-soft); }
+.callout-t { display: block; font-weight: 700; margin-bottom: 3px; }
+
+/* ---------- التاب بار ---------- */
+.tabs {
+  position: fixed;
+  inset: auto 0 0 0;
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+.tabs a {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 9px 4px;
+  border-radius: 10px;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.tabs a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
